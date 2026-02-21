@@ -1,106 +1,146 @@
 # CRM Boilerplate – Roadmap
 
-## Current State
-- Auth works (signup/login/logout)
-- Supabase connected
-- Tables + RLS: profiles, contacts, interactions, tasks
-- Contacts list + add works
-- Tasks list + add works
-- requireUser helper exists
+## Current State (Accurate as of Now)
+
+✔ Auth works (signup/login/logout)
+✔ Email confirmations disabled for V1
+✔ Supabase connected
+✔ Tables + RLS: profiles, contacts, interactions, tasks
+✔ Contacts list + add works
+✔ Tasks list + add works
+✔ requireUser helper extracted
+✔ Git initialized
+✔ Initial commits made
+✔ Obsidian documentation system in place
+✔ Docs auto-sync hook working
+✔ (app) layout grouping created
 
 ---
 
-## Milestone 1: App Shell + Navigation
-Goal: product feel + shared layout
+## Milestone 1: App Shell Finalization (In Progress)
 
-- Create (app) layout with nav
-- Move dashboard/contacts/tasks/settings under (app)
-- Ensure middleware still protects routes
+Goal: Clean, stable product feel
+
+Remaining:
+
+- Verify all routes live under `(app)` grouping
+- Confirm layout renders correctly across:
+  - /dashboard
+  - /contacts
+  - /tasks
+  - /settings
+- Remove any legacy duplicate layouts
+- Ensure middleware protection still works
+- Clean header/nav consistency
 
 Definition of Done:
-- All app pages share nav
-- Logout available everywhere
+- All protected routes share layout
+- No duplicated nav
+- Clean route tree
+- No auth regression
 
 ---
 
 ## Milestone 2: Billing Skeleton (No Stripe Yet)
-Goal: prepare for monetization
 
-- Create /settings/billing page (placeholder)
-- Show plan status from profiles/subscriptions
-- Add Upgrade button (non-functional placeholder)
+Goal: Prepare monetization boundary
+
+- Create `/settings/billing` page
+- Read plan from `profiles.plan`
+- Display: “Plan: Free”
+- Add disabled “Upgrade” button placeholder
 
 Definition of Done:
-- “Plan: Free” visible
-- Clean place to wire Stripe later
+- Plan visible in UI
+- Centralized place to attach Stripe later
 
 ---
 
 ## Milestone 3: Plan Gating (Free Limits)
-Goal: enforce value boundary
 
-- Set free limits:
-  - contacts: 100
-  - tasks: 200
-  - interactions: 500
-- Enforce on server actions before inserts
-- Show upgrade prompt when blocked
+Goal: Enforce real value boundary
+
+Free limits:
+- Contacts: 100
+- Tasks: 200
+- Interactions: 500
+
+Tasks:
+- Add count checks in server actions
+- Block insert when limit exceeded
+- Return structured error
+- Show upgrade prompt
 
 Definition of Done:
-- Limits enforced even if UI is bypassed
+- Limits enforced server-side
+- UI communicates clearly
+- Cannot bypass via dev tools
 
 ---
 
 ## Milestone 4: Stripe Integration
-Goal: accept money
 
-- Stripe Checkout for subscription
+Goal: Accept money and unlock Pro
+
+- Add subscriptions table (if not present)
+- Stripe Checkout route
 - Stripe webhook route
-- subscriptions table updates (status/plan)
-- Billing portal link
+- Update subscription status in DB
+- Flip profiles.plan to 'pro'
+- Add Billing Portal link
 
 Definition of Done:
-- Payment flips plan to Pro in DB
-- App unlocks Pro features
+- Payment updates DB
+- Plan change unlocks limits
+- Downgrade handled correctly
 
 ---
 
-## Milestone 5: Contact Detail + Interactions
-Goal: real CRM workflow
+## Milestone 5: CRM Workflow Depth
+
+Goal: Real usable CRM
 
 - /contacts/[id] page
-- Show contact fields + edit
-- Show interaction timeline
-- Add interaction form
+- Edit contact
+- Delete contact
+- Interaction logging UI
 - Attach tasks to contact
+- Mark tasks complete
 
 Definition of Done:
-- Full “lead → followup → notes” loop works
+- Full lead → followup → note loop works
+- Contact page is primary workflow center
 
 ---
 
 ## Milestone 6: Boilerplate Hardening
-Goal: make it reusable
 
-- Error handling + toast messaging
-- Form validation (zod)
-- Delete/edit actions
-- Export CSV (Pro)
-- README install steps
+Goal: Make reusable and production-ready
+
+- Zod validation
+- Proper error handling
+- Toast notifications
+- Loading states
+- CSV export (Pro)
+- README setup instructions
 - .env.example
+- Install script notes
 
 Definition of Done:
-- Can clone and ship a new microapp in < 30 minutes
+- Clone → run → works in < 30 minutes
+- Clear onboarding steps
 
 ---
 
-## Milestone 7: Template + Distribution
-Goal: reuse easily
+## Milestone 7: Template & Distribution
 
-- Initialize git
-- First clean commit
-- Tag releases (v0.1, v0.2)
-- Optional: GitHub template repo
+Goal: Make it an asset
+
+- Push to GitHub
+- Clean README
+- Tag v0.1
+- Convert to GitHub template repo
+- Write “How to fork and verticalize”
 
 Definition of Done:
-- “Use this template” workflow works
+- Can start new microapp from this base in < 1 hour
