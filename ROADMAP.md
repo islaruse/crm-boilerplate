@@ -17,27 +17,32 @@
 
 ---
 
-## Milestone 1: App Shell Finalization (In Progress)
+## Milestone 1: App Shell Finalization (Complete)
 
 Goal: Clean, stable product feel
 
-Remaining:
-
-- Verify all routes live under `(app)` grouping
-- Confirm layout renders correctly across:
+Completed:
+- All protected routes live under (app)
+- Shared layout renders across:
   - /dashboard
   - /contacts
   - /tasks
   - /settings
-- Remove any legacy duplicate layouts
-- Ensure middleware protection still works
-- Clean header/nav consistency
+- Server-side session gating enforced in (app)/layout.tsx
+- Middleware protection verified
+- Duplicate logout removed
+- Duplicate page-level auth checks removed
+- Single canonical logout in shell
+- Auth identity displayed in shell footer
+- Clean route tree confirmed
 
 Definition of Done:
 - All protected routes share layout
 - No duplicated nav
 - Clean route tree
 - No auth regression
+
+Status: COMPLETE
 
 ---
 

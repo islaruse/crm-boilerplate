@@ -21,6 +21,10 @@
 ✔ Middleware auth protection
 ✔ (app) route grouping created
 ✔ Shared layout implemented
+✔ Server-side session gating enforced in (app)/layout.tsx
+✔ Duplicate page-level auth checks removed
+✔ Single canonical logout in shell
+✔ Auth identity displayed in shell footer
 
 ### Auth
 ✔ Signup page
@@ -61,13 +65,11 @@
 
 ## Current Focus
 
-Milestone 1 – App Shell Finalization
-
-Remaining:
-- Confirm all protected routes render under shared layout
-- Remove any redundant layouts
-- Clean navigation consistency
-- Validate middleware coverage
+Milestone 2 – Billing Skeleton
+- Create /settings/billing
+- Read profiles.plan
+- Display current plan
+- Add disabled Upgrade button placeholder
 
 ---
 
